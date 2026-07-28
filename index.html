@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Hay un regalo para ti 🎁</title>
+  <meta name="description" content="Bichi, tienes una misión.">
+  <meta name="theme-color" content="#1a1030">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="screen-intro" class="screen">
+    <div class="envelope-wrap" id="envelope">
+      <div class="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter">
+          <p class="letter-title">Bichi…</p>
+          <p>hay un regalo para ti.</p>
+        </div>
+        <div class="seal">B</div>
+      </div>
+      <p class="tap-hint">Toca el sobre</p>
+    </div>
+    <div class="intro-text hidden" id="intro-text">
+      <h1>Hay un regalo<br>para ti</h1>
+      <p class="intro-sub">Bueno… en realidad hay <strong>tres</strong>.</p>
+      <p class="intro-body">Pero no voy a ponértelo fácil: cada uno está guardado
+      bajo llave, y solo tu ingenio puede abrirlos. Nueve pruebas, tres cofres,
+      y al final… ya lo verás.</p>
+      <p class="intro-body">Puedes usar papel, lápiz e internet. Todo vale.</p>
+      <button class="btn-gold" id="btn-start">Acepto el reto</button>
+    </div>
+  </section>
+
+  <!-- ============ JUEGO ============ -->
+  <section id="screen-game" class="screen hidden">
+    <header class="game-header">
+      <div class="chests" id="chests"></div>
+      <div class="dots" id="dots"></div>
+    </header>
+
+    <div class="card" id="puzzle-card">
+      <p class="card-eyebrow" id="p-eyebrow"></p>
+      <h2 class="card-title" id="p-title"></h2>
+      <div class="card-body" id="p-body"></div>
+      <div class="cipher-box hidden" id="p-cipher"></div>
+      <div class="morse-box hidden" id="p-morse">
+        <button class="btn-morse" id="btn-morse">▶ Reproducir señal</button>
+        <button class="btn-morse alt" id="btn-morse-slow">🐢 Más lento</button>
+        <p class="morse-symbols" id="morse-symbols"></p>
+      </div>
+      <p class="card-after" id="p-after"></p>
+
+      <form id="answer-form" autocomplete="off">
+        <input type="text" id="answer-input" inputmode="text" placeholder="" autocomplete="off" autocapitalize="characters">
+        <button type="submit" class="btn-gold">Comprobar</button>
+      </form>
+      <p class="feedback" id="feedback"></p>
+
+      <details class="hint"><summary>💡 Una pista</summary><p id="p-hint"></p></details>
+      <details class="hint sos"><summary>🆘 Estoy atascada de verdad</summary><p id="p-sos"></p></details>
+    </div>
+  </section>
+
+  <!-- ============ TEMPORIZADOR ============ -->
+  <section id="screen-timer" class="screen hidden">
+    <div class="timer-box">
+      <p class="timer-icon">⏳</p>
+      <h2>El siguiente cofre<br>aún está sellado</h2>
+      <p class="timer-sub">Las mejores cosas se hacen esperar…</p>
+      <p class="countdown" id="countdown">--:--:--</p>
+      <p class="timer-note">Vuelve cuando el reloj llegue a cero.<br>Tu progreso queda guardado. 😘</p>
+    </div>
+  </section>
+
+  <!-- ============ REVELACIÓN (overlay) ============ -->
+  <div id="reveal-overlay" class="overlay hidden">
+    <div class="reveal-card">
+      <p class="reveal-icon" id="r-icon"></p>
+      <p class="reveal-eyebrow" id="r-title"></p>
+      <div class="reveal-body" id="r-body"></div>
+      <button class="btn-gold" id="btn-reveal-close">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ============ FINAL ============ -->
+  <section id="screen-final" class="screen hidden">
+    <div class="final-box">
+      <h1 class="final-title">Lo conseguiste 🎉</h1>
+      <p class="final-sub">Como no podía ser de otra manera.</p>
+      <div class="summary">
+        <div class="summary-item">🏨 Dos noches de hotel con piscina</div>
+        <div class="summary-item">🎢 Un día en el Parque Warner</div>
+        <div class="summary-item">🦁 El Rey León + visita al backstage</div>
+      </div>
+      <p class="final-dates">21 · 22 · 23 de agosto</p>
+      <p class="final-countdown-label">Falta…</p>
+      <p class="countdown" id="trip-countdown"></p>
+      <p class="final-love">Te quiero, Bichi. ❤️</p>
+      <button class="btn-ghost" id="btn-replay">Volver a ver mis regalos</button>
+    </div>
+  </section>
+
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <script src="js/secrets.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
